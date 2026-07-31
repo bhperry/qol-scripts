@@ -1,3 +1,5 @@
+export IGNOREEOF=1
+
 # Add value to PATH if it doesn't already exist
 pathadd() {
     DIR=$(realpath $1)
