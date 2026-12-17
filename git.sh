@@ -12,12 +12,37 @@ gcb() {
 }
 
 git-config() {
+    local FORMAT=$1
+    local SIGNING_KEY=$2
+    if [ ! "$FORMAT" ] || [ ! "$SIGNING_KEY" ]; then
+	echo "usage: git-config <gpg.format> <user.signingkey>"
+	return 1
+    fi
+    case $FORMAT in
+	openpgp | ssh | x509)
+		;;
+	*)
+		echo "invalid gpg.format: expected one of [openpgp, ssh, x509]"
+		return 1
+		;;
+    esac
+
+    # User
     git config --global user.email "bhperry94@gmail.com"
     git config --global user.name "Ben Perry"
+
+    # Editor
     git config --global core.editor "vim"
-    git config --global push.autoSetupRemote true
+
+    # Remotes
     # Use SSH instead of HTTPS (e.g. for go install on private repo)
     git config --global url."git@github.com:".insteadOf "https://github.com/"
+    git config --global push.autoSetupRemote true
+
+    # Commit Signing
+    git config --global gpg.format $FORMAT
+    git config --global user.signingkey $SIGNING_KEY
+    git config --global commit.gpgsign true
 }
 
 git-dir() {
