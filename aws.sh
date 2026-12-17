@@ -1,5 +1,5 @@
 
-complete -C "${PYTHON_INSTALL_PATH}/aws_completer" aws
+complete -C "$(which aws_completer)" aws
 
 ecr-login() {
     REGION=${AWS_DEFAULT_REGION:-us-east-1}

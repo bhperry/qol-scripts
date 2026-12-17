@@ -4,7 +4,7 @@ if which kubectl &>/dev/null; then
 
     alias k=kubectl
     alias kcc="kubectl config current-context"
-    alias kcn="kubectl config  get-contexts $(kcc) | tail -n +2 | sed 's/.* //'"
+    alias kcn='kubectl config get-contexts $(kcc) | tail -n +2 | sed "s/.* //"'
     alias ktx="kubectl config use-context"
     alias kgp="kubectl get po"
     alias kns="kubectl config set-context --current --namespace "
