@@ -15,7 +15,8 @@ git-config() {
     local FORMAT=$1
     local SIGNING_KEY=$2
     if [ ! "$FORMAT" ] || [ ! "$SIGNING_KEY" ]; then
-	echo "usage: git-config <gpg.format> <user.signingkey>"
+	echo -e "usage: git-config <gpg.format> <user.signingkey>
+        gpg.format: [openpgp ssh x509]"
 	return 1
     fi
     case $FORMAT in

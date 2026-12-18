@@ -1,5 +1,4 @@
-
-complete -C "$(which aws_completer)" aws
+if which aws_completer 2>/dev/null; then complete -C "$(which aws_completer)" aws; fi
 
 ecr-login() {
     REGION=${AWS_DEFAULT_REGION:-us-east-1}
